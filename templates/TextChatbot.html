@@ -1,0 +1,439 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI Based FAQ Chatbot with Voice Assistance" />
+    <title>Medical Chatbot - Interactive Terminal</title>
+    
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --primary-color: #0284c7;       /* Trust medical blue */
+            --primary-hover: #0369a1;
+            --accent-yellow: #facc15;       /* Bright gold accents */
+            --bg-dark: #0f172a;             /* Dark Slate */
+            --bg-light: #f8fafc;            /* Clean gray background */
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --radius: 12px;
+            --transition: all 0.2s ease-in-out;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- WRAPPER (Main Workspace) --- */
+        #wrapper {
+            max-width: 1000px;
+            width: 90%;
+            margin: 2rem auto;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* --- HEADER & BRANDING --- */
+        #header {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1e293b 100%);
+            border-radius: var(--radius) var(--radius) 0 0;
+            padding: 1.75rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        #logo h1 {
+            font-size: clamp(1.25rem, 4vw, 1.65rem);
+            font-weight: 700;
+            color: var(--accent-yellow);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- NAVIGATION MENUBAR --- */
+        #menu {
+            background-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+            border-bottom: 4px solid var(--primary-hover);
+        }
+
+        #menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 0.25rem 0;
+        }
+
+        #menu li {
+            position: relative;
+        }
+
+        #menu a {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 1rem 1.25rem;
+            transition: var(--transition);
+        }
+
+        #menu a:hover {
+            color: var(--accent-yellow);
+            transform: translateY(-1px);
+        }
+
+        #menu li::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            width: 70%;
+            height: 3px;
+            background-color: var(--accent-yellow);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        #menu li:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* --- SPLASH AREA --- */
+        #splash {
+            margin: 1.5rem 0;
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            aspect-ratio: 87 / 23;
+        }
+
+        #splash .pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        #splash:hover .pic {
+            transform: scale(1.02);
+        }
+
+        /* --- CHAT INTERFACE CORE --- */
+        .chat-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            border: 1px solid #e2e8f0;
+            max-width: 800px;
+            margin: 1.5rem auto;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-header {
+            background-color: #f1f5f9;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chat-header .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #22c55e;
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.2);
+        }
+
+        /* Replaces textarea: Real-time scrolling visual feed */
+        .chat-feed-box {
+            height: 400px;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background-color: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Hidden raw output fallback textarea to persist displayFullName JS hooks */
+        #t1 {
+            display: none !important;
+        }
+
+        /* Chat bubbles styling */
+        .msg {
+            max-width: 75%;
+            padding: 0.8rem 1.1rem;
+            border-radius: 16px;
+            font-size: 0.95rem;
+            line-height: 1.4;
+            animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        .msg.user {
+            background-color: var(--primary-color);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 4px;
+        }
+
+        .msg.bot {
+            background-color: #e2e8f0;
+            color: var(--text-main);
+            align-self: flex-start;
+            border-bottom-left-radius: 4px;
+        }
+
+        /* --- RECOMMENDATIONS PANEL --- */
+        .recommendations-bar {
+            background-color: #f0fdf4;
+            border-left: 4px solid #16a34a;
+            padding: 0.75rem 1.25rem;
+            font-size: 0.9rem;
+            color: #15803d;
+            font-weight: 600;
+            display: none; /* Display is toggled dynamically by JavaScript response split */
+        }
+
+        /* --- INPUT COMPOSER PANELS --- */
+        .chat-composer {
+            padding: 1rem 1.5rem;
+            background-color: var(--card-bg);
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .chat-composer input[type="text"] {
+            flex-grow: 1;
+            padding: 0.85rem 1.25rem;
+            font-size: 0.95rem;
+            border: 1.5px solid #cbd5e1;
+            border-radius: 25px;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .chat-composer input[type="text"]:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        .chat-composer button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.85rem 1.5rem;
+            font-weight: 700;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .chat-composer button:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-1px);
+        }
+
+        .django-feedback {
+            color: #ef4444;
+            text-align: center;
+            font-weight: 600;
+            margin: 1rem 0;
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Adaptive scaling on smaller screens */
+        @media (max-width: 600px) {
+            #menu ul {
+                flex-direction: column;
+            }
+            #menu li {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            }
+            #menu li::after { display: none; }
+            .chat-feed-box { height: 320px; }
+            .chat-composer { padding: 0.75rem; gap: 0.5rem; }
+        }
+    </style>
+
+    <script type="text/javascript">
+        // Automatically targets Enter key presses in the input field to send message
+        window.addEventListener('DOMContentLoaded', () => {
+            const inputField = document.getElementById("t2");
+            inputField.addEventListener("keypress", function(event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    displayFullName();
+                }
+            });
+            
+            // Add initial bot greeting bubble to the visual stream container
+            appendVisualBubble("Hi! I am your AI Infectious Disease Assistant. How can I help you today?", "bot");
+        });
+
+        // Helper to instantly render visual chat bubbles in the new UI
+        function appendVisualBubble(text, sender) {
+            const feed = document.getElementById("visual_feed");
+            const bubble = document.createElement("div");
+            bubble.classList.add("msg", sender);
+            bubble.innerText = text;
+            feed.appendChild(bubble);
+            feed.scrollTop = feed.scrollHeight; // Auto-scrolls to the newest message
+        }
+
+        function displayFullName() {
+            var request = new XMLHttpRequest();
+            var input = document.getElementById("t2").value.trim();
+            if (input.length === 0) return;
+
+            // Render User bubble immediately in the feed
+            appendVisualBubble(input, "user");
+
+            // Update legacy t1 raw hidden field value so backend history stays compliant
+            var rawTextarea = document.getElementById("t1");
+            rawTextarea.value = rawTextarea.value + "You: " + input + "\n";
+
+            request.open("GET", "/ChatData?mytext=" + encodeURIComponent(input));
+            request.onreadystatechange = function() {
+                if (this.readyState === 4 && this.status === 200) {
+                    var output = this.responseText.trim();
+                    document.getElementById("t2").value = ""; // Empty dynamic field
+
+                    if (output === "unable to recognize") {
+                        // Append warning to backend raw stack and dynamic feed
+                        rawTextarea.value = rawTextarea.value + output + "\n";
+                        appendVisualBubble("Sorry, I was unable to recognize that context. Please ask another clinical symptom query.", "bot");
+                    } else {
+                        const arr = output.split("#");
+                        
+                        // Append standard response chunk to backend raw stack and dynamic feed
+                        rawTextarea.value = rawTextarea.value + arr[0] + "\n";
+                        appendVisualBubble(arr[0], "bot");
+
+                        // Extract and display recommended predictive questions
+                        const recPanel = document.getElementById("recommend_panel");
+                        const recText = document.getElementById("recommend1");
+                        if (arr[1] && arr[1].trim() !== "") {
+                            recText.innerHTML = "Recommended Question: " + arr[1];
+                            recPanel.style.display = "block";
+                        } else {
+                            recPanel.style.display = "none";
+                        }
+                    }
+                }
+            };
+            request.send();
+        }
+    </script>
+</head>
+<body>
+
+<div id="wrapper">
+    <!-- Main Branding Header -->
+    <header id="header">
+        <div id="logo">
+            <h1>AI Based FAQ Chatbot with Voice Assistance</h1>
+        </div>
+    </header>
+
+    <!-- Navigation Menu Bar -->
+    <nav id="menu">
+        <ul>
+            <li><a href="{% url 'TrainModel' %}">Train LSTM Model</a></li>
+            <li><a href="{% url 'Chatbot' %}">Interact with Voice Based Chatbot</a></li>
+            <li class="current_page_item"><a href="{% url 'TextChatbot' %}">Text Based Chatbot</a></li>
+            <li><a href="{% url 'ViewHistory' %}">View History</a></li>
+            <li><a href="{% url 'index' %}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Visual Banner Section -->
+    <div id="splash">
+        <img class="pic" src="{% static 'images/investor.jpg' %}" alt="Medical Chatbot Investor Banner" />
+    </div>
+
+    <!-- Django Backend Messages Alerts -->
+    {% if data %}
+    <div class="django-feedback">
+        <center>{{ data|safe }}</center>
+    </div>
+    {% endif %}
+
+    <!-- Interactive Chat Console UI -->
+    <main class="chat-container">
+        <div class="chat-header">
+            <span>Infectious Disease Prediction Terminal</span>
+            <div class="status-indicator">
+                <span class="status-dot"></span> Online
+            </div>
+        </div>
+
+        <!-- Dynamic Visual Chat Area (Replaces styling of plain textarea) -->
+        <div class="chat-feed-box" id="visual_feed"></div>
+
+        <!-- Hidden legacy dynamic input element required for JavaScript script architecture -->
+        <textarea name="t1" id="t1" rows="1" cols="1"></textarea>
+
+        <!-- Recommended Questions Banner Dynamic Area -->
+        <div class="recommendations-bar" id="recommend_panel">
+            <span id="recommend1"></span>
+        </div>
+
+        <!-- Composer Input Area -->
+        <div class="chat-composer">
+            <input type="text" name="t2" id="t2" placeholder="Type your symptoms or medical questions..." autocomplete="off" />
+            <button type="button" onclick="displayFullName()">Send Message</button>
+        </div>
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,277 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI Medical Chatbot Model Training Statistics" />
+    <title>Medical Chatbot - Model Training Metrics</title>
+    
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --primary-color: #0284c7;       /* Trust medical blue */
+            --primary-hover: #0369a1;
+            --accent-yellow: #facc15;       /* Bright gold accents */
+            --bg-dark: #0f172a;             /* Dark Slate */
+            --bg-light: #f8fafc;            /* Clean gray background */
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --radius: 12px;
+            --transition: all 0.25s ease-in-out;
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- WRAPPER (Main Workspace) --- */
+        #wrapper {
+            max-width: 1000px;
+            width: 90%;
+            margin: 2rem auto;
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+
+        /* --- HEADER & BRANDING --- */
+        #header {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1e293b 100%);
+            border-radius: var(--radius) var(--radius) 0 0;
+            padding: 1.75rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        #logo h1 {
+            font-size: clamp(1.25rem, 4vw, 1.65rem);
+            font-weight: 700;
+            color: var(--accent-yellow);
+            letter-spacing: 0.5px;
+        }
+
+        /* --- NAVIGATION MENUBAR --- */
+        #menu {
+            background-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+            border-bottom: 4px solid var(--primary-hover);
+        }
+
+        #menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 0.25rem 0;
+        }
+
+        #menu li {
+            position: relative;
+        }
+
+        #menu a {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 1rem 1.25rem;
+            transition: var(--transition);
+        }
+
+        #menu a:hover {
+            color: var(--accent-yellow);
+            transform: translateY(-1px);
+        }
+
+        #menu li::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            width: 70%;
+            height: 3px;
+            background-color: var(--accent-yellow);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        #menu li:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* --- SPLASH AREA --- */
+        #splash {
+            margin: 1.5rem 0;
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            aspect-ratio: 87 / 23;
+        }
+
+        #splash .pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        #splash:hover .pic {
+            transform: scale(1.02);
+        }
+
+        /* --- DYNAMIC METRICS CARD PANEL --- */
+        .metrics-container {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid #e2e8f0;
+            max-width: 850px;
+            margin: 2rem auto;
+            padding: 2.5rem 2rem;
+            text-align: center;
+        }
+
+        .metrics-container h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            color: var(--bg-dark);
+            margin-bottom: 1.5rem;
+            position: relative;
+        }
+
+        .metrics-container h3::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 99px;
+        }
+
+        /* Training execution message block styling */
+        .status-badge {
+            display: inline-block;
+            background-color: #f0fdf4;
+            border: 1px solid #bbf7d0;
+            color: #166534;
+            padding: 0.75rem 1.5rem;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+            max-width: 90%;
+            box-shadow: 0 2px 4px rgba(22, 101, 52, 0.05);
+        }
+
+        /* Graph wrapper container elements */
+        .graph-wrapper {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: #f8fafc;
+            border: 1px dashed #cbd5e1;
+            border-radius: var(--radius);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .graph-wrapper img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+        }
+
+        .graph-wrapper img:hover {
+            transform: scale(1.015);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Adaptive scaling on smaller screens */
+        @media (max-width: 600px) {
+            #menu ul {
+                flex-direction: column;
+            }
+            #menu li {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+            }
+            #menu li::after { display: none; }
+            .metrics-container { padding: 1.5rem 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="wrapper">
+    <!-- Main Branding Header -->
+    <header id="header">
+        <div id="logo">
+            <h1>An AI-Based Medical Chatbot Model for Infectious Disease Prediction</h1>
+        </div>
+    </header>
+
+    <!-- Navigation Menu Bar -->
+    <nav id="menu">
+        <ul>
+            <li class="current_page_item"><a href="{% url 'TrainModel' %}">Train LSTM Model</a></li>
+            <li><a href="{% url 'Chatbot' %}">Interact with Voice Based Chatbot</a></li>
+            <li><a href="{% url 'TextChatbot' %}">Text Based Chatbot</a></li>
+            <li><a href="{% url 'ViewHistory' %}">View History</a></li>
+            <li><a href="{% url 'index' %}">Logout</a></li>
+        </ul>
+    </nav>
+
+    <!-- Visual Banner Section -->
+    <div id="splash">
+        <img class="pic" src="{% static 'images/investor.jpg' %}" alt="Medical Chatbot Investor Banner" />
+    </div>
+
+    <!-- Metrics Evaluation Card Interface -->
+    <main class="metrics-container">
+        <h3>LSTM Model Performance Analysis</h3>
+
+        <!-- Status & Dynamic Evaluation Metrics Block -->
+        {% if data %}
+        <div class="status-badge">
+            {{ data|safe }}
+        </div>
+        {% endif %}
+
+        <!-- Generated Graph Presentation Wrapper -->
+        {% if img %}
+        <div class="graph-wrapper">
+            <img src="data:image/png;base64, {{ img }}" alt="LSTM Model Training Graph Details" />
+        </div>
+        {% endif %}
+    </main>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,388 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="AI-Based Medical Chatbot Signup Console" />
+    <title>Medical Chatbot - Signup</title>
+    
+    <style>
+        /* --- DESIGN SYSTEM & CSS VARIABLES --- */
+        :root {
+            --primary-color: #0284c7;       /* Trust medical blue */
+            --primary-hover: #0369a1;
+            --accent-yellow: #facc15;       /* Bright, highly legible gold */
+            --bg-dark: #0f172a;             /* Dark Slate */
+            --bg-light: #f8fafc;            /* Smooth off-white */
+            --card-bg: #ffffff;
+            --text-main: #1e293b;
+            --text-muted: #64748b;
+            --accent-red: #ef4444;          /* Error alert */
+            --radius: 12px;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            line-height: 1.6;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- WRAPPER (Centered Workspace Container) --- */
+        #wrapper {
+            max-width: 1000px;
+            width: 90%;
+            margin: 2rem auto;
+            animation: fadeIn 0.6s ease-out forwards;
+        }
+
+        /* --- HEADER & NAV BAR --- */
+        #header {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1e293b 100%);
+            border-radius: var(--radius) var(--radius) 0 0;
+            padding: 2rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        #logo h1 {
+            font-size: clamp(1.25rem, 4vw, 1.75rem);
+            font-weight: 700;
+            color: var(--accent-yellow);
+            line-height: 1.3;
+        }
+
+        #menu {
+            background-color: var(--primary-color);
+            box-shadow: var(--shadow-md);
+            border-bottom: 4px solid var(--primary-dark);
+        }
+
+        #menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 0.25rem 0;
+        }
+
+        #menu li {
+            position: relative;
+        }
+
+        #menu a {
+            display: inline-block;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 1rem 1.5rem;
+            transition: var(--transition);
+        }
+
+        #menu a:hover {
+            color: var(--accent-yellow);
+            transform: translateY(-2px);
+        }
+
+        #menu li::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            width: 70%;
+            height: 3px;
+            background-color: var(--accent-yellow);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        #menu li:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* --- SPLASH AREA --- */
+        #splash {
+            margin: 1.5rem 0;
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            aspect-ratio: 87 / 23;
+        }
+
+        #splash .pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.6s ease;
+        }
+
+        #splash:hover .pic {
+            transform: scale(1.02);
+        }
+
+        /* --- SIGNUP CONTAINER CARD --- */
+        .form-panel {
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            border: 1px solid #e2e8f0;
+            padding: 2.5rem 2rem;
+            max-width: 600px;
+            margin: 1.5rem auto;
+            transition: var(--transition);
+        }
+
+        .form-panel:hover {
+            box-shadow: var(--shadow-lg);
+        }
+
+        .form-panel h5 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .form-panel h5::after {
+            content: '';
+            display: block;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 0.5rem auto 0;
+            border-radius: 99px;
+        }
+
+        /* --- DJANGO FEEDBACK MESSAGE BANNER --- */
+        .django-message {
+            background-color: #fef2f2;
+            border-left: 4px solid var(--accent-red);
+            color: #991b1b;
+            padding: 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+
+        /* --- MODERN FORM LAYOUT --- */
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+            text-align: left;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--text-main);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            font-size: 0.95rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            background-color: var(--bg-light);
+            transition: var(--transition);
+            outline: none;
+            color: var(--text-main);
+        }
+
+        .form-group input:focus {
+            border-color: var(--primary-color);
+            background-color: white;
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.15);
+        }
+
+        /* --- FORM BUTTONS --- */
+        .submit-btn {
+            width: 100%;
+            padding: 0.9rem 1.5rem;
+            background-color: var(--primary-color);
+            color: white;
+            font-size: 1rem;
+            font-weight: 700;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 1rem;
+        }
+
+        .submit-btn:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(2, 132, 199, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* --- KEYFRAMES --- */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive menu break for narrow viewports */
+        @media (max-width: 600px) {
+            #menu ul {
+                flex-direction: column;
+                width: 100%;
+            }
+            #menu li {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            #menu li::after {
+                display: none;
+            }
+            .form-panel {
+                padding: 1.5rem 1.25rem;
+            }
+        }
+    </style>
+
+    <script type="text/javascript">
+        function validate(formObj) {
+            if (formObj.t1.value.trim().length == 0) {
+                alert("Please Enter User ID");
+                formObj.t1.focus();
+                return false;
+            }
+            if (formObj.t2.value.length == 0) {
+                alert("Please Enter Password");
+                formObj.t2.focus();
+                return false;
+            }
+            if (formObj.t3.value.trim().length == 0) {
+                alert("Please Enter Contact No");
+                formObj.t3.focus();
+                return false;
+            }
+            if (isNaN(formObj.t3.value)) {
+                alert("Please enter a valid contact number");
+                formObj.t3.focus();
+                return false;
+            }
+            if (formObj.t4.value.trim().length == 0) {
+                alert("Please Enter Email ID");
+                formObj.t4.focus();
+                return false;
+            }
+            // Standard email verification regex pattern
+            var filter = /^([a-zA-Z0-9_\.\-])+\@(gmail+\.)+(com)+$/;
+            if (!filter.test(formObj.t4.value)) {
+                alert('Please enter a valid Gmail address');
+                formObj.t4.focus();
+                return false;
+            }
+            if (formObj.t5.value.trim().length == 0) {
+                alert("Please Enter Address");
+                formObj.t5.focus();
+                return false;
+            }
+            return true;
+        }
+    </script>
+</head>
+<body>
+
+<div id="wrapper">
+    <!-- Main Branding Header -->
+    <header id="header">
+        <div id="logo">
+            <h1>An AI-Based Medical Chatbot Model for Infectious Disease Prediction</h1>
+        </div>
+    </header>
+
+    <!-- Navigation Menu Bar -->
+    <nav id="menu">
+        <ul>
+            <li><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'UserLogin' %}">User Login Here</a></li>
+            <li class="current_page_item"><a href="{% url 'Signup' %}">New User Signup Here</a></li>
+        </ul>
+    </nav>
+
+    <!-- Visual Banner Section -->
+    <div id="splash">
+        <img class="pic" src="{% static 'images/investor.jpg' %}" alt="Medical Chatbot Investor Banner" />
+    </div>  
+
+    <!-- Unified Form Panel -->
+    <main class="form-panel">
+        <h5>New User Signup Screen</h5>
+
+        <!-- Displays Backend Feedback Safely -->
+        {% if data %}
+        <div class="django-message">
+            {{ data|safe }}
+        </div>
+        {% endif %}
+
+        <form name="f1" method="post" action="{% url 'SignupAction' %}" onsubmit="return validate(this);">
+            {% csrf_token %}
+            
+            <div class="form-group">
+                <label for="username_id">Username</label>
+                <input type="text" name="t1" id="username_id" placeholder="Enter username" />
+            </div>
+
+            <div class="form-group">
+                <label for="password_id">Password</label>
+                <input type="password" name="t2" id="password_id" placeholder="Create robust password" />
+            </div>
+
+            <div class="form-group">
+                <label for="contact_id">Contact No</label>
+                <input type="text" name="t3" id="contact_id" placeholder="Enter phone number" />
+            </div>
+
+            <div class="form-group">
+                <label for="email_id">Email ID</label>
+                <input type="text" name="t4" id="email_id" placeholder="yourname@gmail.com" />
+            </div>
+
+            <div class="form-group">
+                <label for="address_id">Address</label>
+                <input type="text" name="t5" id="address_id" placeholder="Enter address details" />
+            </div>
+
+            <button type="submit" class="submit-btn">Submit Register</button>
+        </form>
+    </main>
+</div>
+
+</body>
+</html>

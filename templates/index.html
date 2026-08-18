@@ -1,0 +1,231 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="An AI-Based Medical Chatbot Model for Infectious Disease Prediction" />
+    <title>Medical Chatbot</title>
+    
+    <style>
+        /* --- DESIGN SYSTEM & RESET --- */
+        :root {
+            --primary-blue: #0284c7;        /* Trust medical blue */
+            --primary-dark: #0369a1;
+            --accent-yellow: #facc15;       /* Modern, legible gold/yellow */
+            --accent-yellow-hover: #fef08a;
+            --bg-dark: #0f172a;             /* Slate 900 */
+            --bg-light: #f8fafc;            /* Clean light gray */
+            --text-dark: #1e293b;
+            --text-light: #ffffff;
+            --radius: 12px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* --- WRAPPER (Main Container) --- */
+        #wrapper {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        /* --- HEADER & LOGO --- */
+        #header {
+            background: linear-gradient(135deg, var(--bg-dark) 0%, #1e293b 100%);
+            border-radius: var(--radius) var(--radius) 0 0;
+            padding: 2.5rem 1.5rem;
+            box-shadow: var(--shadow-md);
+            text-align: center;
+        }
+
+        #logo h1 {
+            font-size: clamp(1.25rem, 4vw, 1.75rem);
+            font-weight: 700;
+            color: var(--accent-yellow);
+            letter-spacing: -0.5px;
+            line-height: 1.3;
+        }
+
+        /* --- NAVIGATION MENU --- */
+        #menu {
+            background-color: var(--primary-blue);
+            box-shadow: var(--shadow-md);
+            border-bottom: 4px solid var(--primary-dark);
+        }
+
+        #menu ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            padding: 0.25rem 0;
+        }
+
+        #menu li {
+            position: relative;
+        }
+
+        #menu a {
+            display: inline-block;
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.95rem;
+            padding: 1rem 1.5rem;
+            transition: var(--transition);
+        }
+
+        /* Hover animation on links (Up-slide + Highlight) */
+        #menu a:hover {
+            color: var(--accent-yellow);
+            transform: translateY(-2px);
+        }
+
+        /* Bottom sliding line indicator */
+        #menu li::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 15%;
+            width: 70%;
+            height: 3px;
+            background-color: var(--accent-yellow);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        #menu li:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Active Page Indicator class (can be dynamically added to menu) */
+        .current_page_item a {
+            color: var(--accent-yellow) !important;
+        }
+
+        /* --- SPLASH IMAGE BANNER --- */
+        #splash {
+            margin-top: 1.5rem;
+            overflow: hidden;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            background-color: #cbd5e1; /* Fallback skeleton */
+            aspect-ratio: 87 / 23;     /* Maintains the original 870x230 proportions responsively */
+        }
+
+        #splash:hover {
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.005);
+        }
+
+        #splash .pic {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        #splash:hover .pic {
+            transform: scale(1.03); /* Subtle zoom depth on hover */
+        }
+
+        /* --- CONTENT PARAGRAPH --- */
+        .description-box {
+            background-color: #ffffff;
+            border-radius: var(--radius);
+            padding: 2.5rem 2rem;
+            margin-top: 1.5rem;
+            box-shadow: var(--shadow-md);
+            border: 1px solid #e2e8f0;
+        }
+
+        .description-box p {
+            font-size: clamp(1rem, 2vw, 1.15rem);
+            color: var(--text-dark);
+            text-align: justify;
+            font-weight: 500;
+        }
+
+        /* --- KEYFRAME ANIMATIONS --- */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive stack for mobile screen widths */
+        @media (max-width: 600px) {
+            #menu ul {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            #menu li {
+                width: 100%;
+                text-align: center;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            #menu li::after {
+                display: none; /* Disable underline effect on mobile list menu */
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div id="wrapper">
+    <!-- Header Console -->
+    <header id="header">
+        <div id="logo">
+            <h1>An AI-Based Medical Chatbot Model for Infectious Disease Prediction</h1>
+        </div>
+        <div id="slogan"></div>
+    </header>
+
+    <!-- Interactive Navigation Menu -->
+    <nav id="menu"> 
+        <ul>
+            <li class="current_page_item"><a href="{% url 'index' %}">Home</a></li>
+            <li><a href="{% url 'UserLogin' %}">User Login</a></li>
+            <li><a href="{% url 'Signup' %}">New User Signup</a></li>
+        </ul>
+    </nav>
+
+    <!-- Splash Showcase -->
+    <div id="splash">
+        <img class="pic" src="{% static 'images/investor.jpg' %}" alt="Medical Chatbot Investor Banner" />
+    </div>
+
+    <!-- Main Content Description Panel -->
+    <main class="description-box">
+        <p>An AI-Based Medical Chatbot Model for Infectious Disease Prediction is designed to analyze symptoms, record inputs, and predict likely health conditions using natural language understanding and machine learning engines.</p>
+    </main>
+</div>
+
+</body>
+</html>

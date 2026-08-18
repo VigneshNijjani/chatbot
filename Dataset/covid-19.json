@@ -1,0 +1,363 @@
+{"intents":[
+{"tag":"Greeting",
+	"patterns":["Hi","Hello","Hey there","Good morning","Is anyone there?"],
+	"responses":["Hello! I am your health assistant.","Hi there, how can I help you today?","Hello, ask me anything about common diseases and infections."]
+	},
+{"tag":"Help",
+	"patterns":["Need your help","Can you please help me","Urgent help is needed","I want your help"],
+	"responses":["Yes sure I will help you","What's your problem?","Don't worry I will help you","Tell me how can I help you?"]
+	},
+
+{"tag":"Influenza Info",
+	"patterns":["What is influenza?","What is flu?","Is flu contagious?","What causes seasonal flu?","What is the flu virus?"],
+	"responses":["Influenza commonly called flu is a contagious respiratory illness caused by influenza viruses that infect the nose throat and sometimes the lungs.","Flu spreads mainly through droplets released when infected people cough sneeze or talk and it can cause mild to severe illness.","Seasonal influenza occurs in yearly outbreaks and is caused by influenza A and B viruses which change slightly every year."]
+	},
+{"tag":"Influenza Symptoms",
+	"patterns":["What are flu symptoms?","How do I know if I have influenza?","Signs of seasonal flu","What are early symptoms of flu?"],
+	"responses":["Common flu symptoms include\n 1. sudden fever\n 2. chills\n 3. cough\n 4. sore throat\n 5. runny or stuffy nose\n 6. muscle or body aches\n 7. headache\n 8. fatigue.\n Some people especially children may also have vomiting and diarrhoea."]
+	},
+{"tag":"Influenza Treatment",
+	"patterns":["How to treat flu?","Flu treatment at home","What medicine for influenza?","How long does flu last?"],
+	"responses":["Most people recover from flu at home with rest and fluids.\n 1. Get plenty of rest.\n 2. Drink lots of water and warm fluids to avoid dehydration.\n 3. Use over the counter fever and pain relief medicine as advised by a pharmacist or doctor.\n 4. Antiviral drugs may be prescribed by a doctor for people at high risk of complications.\n Flu usually lasts about 5 to 7 days."]
+	},
+{"tag":"Influenza Precaution",
+	"patterns":["How to prevent flu?","Precautions for influenza","How can I avoid catching flu?"],
+	"responses":["1. Get an annual flu vaccine.\n 2. Wash your hands often with soap and water.\n 3. Avoid close contact with sick people.\n 4. Cover your mouth and nose when coughing or sneezing.\n 5. Stay home when you are unwell to avoid spreading it to others."]
+	},
+
+{"tag":"Common Cold Info",
+	"patterns":["What is common cold?","What causes a cold?","Is common cold serious?","What virus causes cold?"],
+	"responses":["The common cold is a mild viral infection of the nose and throat usually caused by rhinoviruses.","A cold is generally harmless and most people recover in about 7 to 10 days without treatment."]
+	},
+{"tag":"Common Cold Symptoms",
+	"patterns":["What are cold symptoms?","Signs of common cold","How do I know I have a cold?"],
+	"responses":["Common cold symptoms include\n 1. runny or blocked nose\n 2. sore throat\n 3. sneezing\n 4. mild cough\n 5. slight body ache\n 6. mild headache\n 7. low grade fever in some cases."]
+	},
+{"tag":"Common Cold Treatment",
+	"patterns":["How to treat a cold?","Home remedies for common cold","Cold medicine"],
+	"responses":["1. Rest and drink plenty of fluids.\n 2. Gargle with warm salt water for a sore throat.\n 3. Use steam inhalation to ease congestion.\n 4. Over the counter decongestants or pain relievers can ease symptoms but do not cure the virus.\n 5. Antibiotics do not work on colds since they are caused by a virus."]
+	},
+{"tag":"Common Cold Precaution",
+	"patterns":["How to avoid catching cold?","Precaution for common cold"],
+	"responses":["1. Wash hands frequently.\n 2. Avoid touching your face.\n 3. Avoid close contact with people who have a cold.\n 4. Keep your surroundings clean and well ventilated.\n 5. Maintain a healthy diet and good sleep to support immunity."]
+	},
+
+{"tag":"Dengue Info",
+	"patterns":["What is dengue?","What causes dengue fever?","Is dengue dangerous?","How does dengue spread?"],
+	"responses":["Dengue is a mosquito borne viral infection caused by the dengue virus and spread by infected Aedes mosquitoes.","Dengue can range from mild fever to severe dengue which can be life threatening if not treated in time.","Dengue does not spread directly from person to person, it spreads through the bite of an infected Aedes aegypti mosquito."]
+	},
+{"tag":"Dengue Symptoms",
+	"patterns":["What are dengue symptoms?","Signs of dengue fever","How to know if I have dengue?","What are warning signs of severe dengue?"],
+	"responses":["Typical dengue symptoms include\n 1. high fever\n 2. severe headache\n 3. pain behind the eyes\n 4. joint and muscle pain\n 5. nausea and vomiting\n 6. skin rash\n 7. mild bleeding such as nose or gum bleed.\n Warning signs of severe dengue include\n 1. severe abdominal pain\n 2. persistent vomiting\n 3. bleeding gums\n 4. fatigue and restlessness\n 5. blood in vomit or stool which need immediate medical attention."]
+	},
+{"tag":"Dengue Treatment",
+	"patterns":["How to treat dengue?","Dengue fever treatment","What medicine for dengue?"],
+	"responses":["1. There is no specific antiviral medicine for dengue so treatment focuses on relieving symptoms.\n 2. Take plenty of rest and drink fluids to avoid dehydration.\n 3. Use paracetamol for fever and pain, avoid aspirin and ibuprofen as they can increase bleeding risk.\n 4. Monitor platelet count regularly as advised by a doctor.\n 5. Severe cases need hospitalization for fluid replacement and monitoring."]
+	},
+{"tag":"Dengue Precaution",
+	"patterns":["How to prevent dengue?","Precaution for dengue","How to avoid mosquito bites?"],
+	"responses":["1. Remove stagnant water around your home where mosquitoes breed.\n 2. Use mosquito repellents and wear full sleeve clothes.\n 3. Use mosquito nets while sleeping.\n 4. Keep windows and doors screened.\n 5. Support community fogging and larvicide drives in your area."]
+	},
+{"tag":"Dengue Test",
+	"patterns":["What test is done for dengue?","Dengue diagnosis","How is dengue confirmed?"],
+	"responses":["Dengue is diagnosed through blood tests such as NS1 antigen test which detects early infection and IgM/IgG antibody tests which detect the body's immune response, along with a complete blood count to monitor platelet levels."]
+	},
+
+{"tag":"Malaria Info",
+	"patterns":["What is malaria?","What causes malaria?","How does malaria spread?","Is malaria contagious?"],
+	"responses":["Malaria is a life threatening disease caused by Plasmodium parasites that are transmitted through the bite of infected female Anopheles mosquitoes.","Malaria is not spread directly from person to person, it requires a mosquito vector to transmit the parasite."]
+	},
+{"tag":"Malaria Symptoms",
+	"patterns":["What are malaria symptoms?","Signs of malaria","How do I know if I have malaria?"],
+	"responses":["Common malaria symptoms include\n 1. high fever with chills and sweating\n 2. headache\n 3. nausea and vomiting\n 4. muscle pain and fatigue\n 5. fever that comes and goes in cycles.\n Severe malaria can cause confusion, seizures, difficulty breathing and organ failure and needs urgent treatment."]
+	},
+{"tag":"Malaria Treatment",
+	"patterns":["How to treat malaria?","Malaria treatment","What medicine is used for malaria?"],
+	"responses":["1. Malaria is treated with prescription antimalarial medicines chosen based on the parasite species and local drug resistance patterns.\n 2. Treatment must be started early and completed as prescribed by a doctor.\n 3. Supportive care such as fluids and fever management is also given.\n 4. Severe malaria requires hospitalization and close monitoring."]
+	},
+{"tag":"Malaria Precaution",
+	"patterns":["How to prevent malaria?","Precaution for malaria","How to avoid malaria?"],
+	"responses":["1. Sleep under insecticide treated mosquito nets.\n 2. Use mosquito repellent creams and sprays especially at dusk and dawn.\n 3. Wear long sleeved clothes in malaria prone areas.\n 4. Eliminate stagnant water sources near homes.\n 5. Take preventive antimalarial medicine if advised by a doctor before travelling to high risk areas."]
+	},
+{"tag":"Malaria Test",
+	"patterns":["What test is done for malaria?","Malaria diagnosis","How is malaria confirmed?"],
+	"responses":["Malaria is diagnosed through a blood smear examined under a microscope to detect the parasite, or through rapid diagnostic tests that detect malaria antigens in the blood."]
+	},
+
+{"tag":"Typhoid Info",
+	"patterns":["What is typhoid?","What causes typhoid fever?","How does typhoid spread?"],
+	"responses":["Typhoid fever is a bacterial infection caused by Salmonella typhi that spreads through contaminated food and water.","Typhoid is common in areas with poor sanitation and unsafe drinking water."]
+	},
+{"tag":"Typhoid Symptoms",
+	"patterns":["What are typhoid symptoms?","Signs of typhoid fever","How do I know if I have typhoid?"],
+	"responses":["Common typhoid symptoms include\n 1. prolonged high fever\n 2. weakness and fatigue\n 3. stomach pain\n 4. headache\n 5. loss of appetite\n 6. constipation or diarrhoea\n 7. rose colored spots on the skin in some cases."]
+	},
+{"tag":"Typhoid Treatment",
+	"patterns":["How to treat typhoid?","Typhoid treatment","What medicine for typhoid?"],
+	"responses":["1. Typhoid is treated with a course of antibiotics prescribed by a doctor and it is important to complete the full course.\n 2. Drink plenty of fluids to prevent dehydration.\n 3. Eat soft easily digestible food during recovery.\n 4. Rest well until fever subsides completely.\n 5. Severe cases may need hospitalization for intravenous fluids and antibiotics."]
+	},
+{"tag":"Typhoid Precaution",
+	"patterns":["How to prevent typhoid?","Precaution for typhoid"],
+	"responses":["1. Drink only clean or boiled water.\n 2. Wash hands thoroughly before eating and after using the toilet.\n 3. Eat freshly cooked food and avoid street food from unhygienic places.\n 4. Get vaccinated against typhoid if recommended by your doctor.\n 5. Maintain good sanitation practices at home."]
+	},
+
+{"tag":"Cholera Info",
+	"patterns":["What is cholera?","What causes cholera?","How does cholera spread?"],
+	"responses":["Cholera is an acute diarrhoeal infection caused by the bacterium Vibrio cholerae, usually spread through contaminated water or food.","Cholera can cause severe dehydration within hours if not treated and can be fatal without prompt care."]
+	},
+{"tag":"Cholera Symptoms",
+	"patterns":["What are cholera symptoms?","Signs of cholera"],
+	"responses":["Common cholera symptoms include\n 1. sudden watery diarrhoea often described as rice water stools\n 2. vomiting\n 3. rapid dehydration\n 4. muscle cramps\n 5. thirst and dry mouth."]
+	},
+{"tag":"Cholera Treatment",
+	"patterns":["How to treat cholera?","Cholera treatment"],
+	"responses":["1. Immediate rehydration with oral rehydration solution is the most important treatment.\n 2. Severe cases require intravenous fluids in a hospital setting.\n 3. Antibiotics may be given by a doctor to reduce the duration of illness.\n 4. Continue eating small nutritious meals as tolerated during recovery."]
+	},
+{"tag":"Cholera Precaution",
+	"patterns":["How to prevent cholera?","Precaution for cholera"],
+	"responses":["1. Drink only safe or boiled water.\n 2. Wash hands with soap regularly.\n 3. Ensure proper sanitation and sewage disposal.\n 4. Eat well cooked hot food and avoid raw seafood in outbreak areas.\n 5. Cholera vaccines are available for people travelling to high risk regions."]
+	},
+
+{"tag":"Tuberculosis Info",
+	"patterns":["What is tuberculosis?","What is TB?","What causes TB?","Is TB contagious?"],
+	"responses":["Tuberculosis or TB is a bacterial infection caused by Mycobacterium tuberculosis that mainly affects the lungs but can also affect other parts of the body.","TB spreads through the air when a person with active pulmonary TB coughs, sneezes or speaks."]
+	},
+{"tag":"Tuberculosis Symptoms",
+	"patterns":["What are TB symptoms?","Signs of tuberculosis","How do I know if I have TB?"],
+	"responses":["Common TB symptoms include\n 1. persistent cough lasting more than two weeks\n 2. coughing up blood or sputum\n 3. chest pain\n 4. unexplained weight loss\n 5. night sweats\n 6. fever\n 7. fatigue and loss of appetite."]
+	},
+{"tag":"Tuberculosis Treatment",
+	"patterns":["How to treat TB?","Tuberculosis treatment","How long does TB treatment take?"],
+	"responses":["1. TB is treated with a combination of antibiotics taken for at least 6 months as prescribed by a doctor.\n 2. It is important to complete the full course even after symptoms improve to prevent drug resistance.\n 3. Good nutrition and rest support recovery.\n 4. Regular follow up with a doctor is needed to monitor treatment progress."]
+	},
+{"tag":"Tuberculosis Precaution",
+	"patterns":["How to prevent TB?","Precaution for tuberculosis"],
+	"responses":["1. Get the BCG vaccine which is usually given at birth in many countries.\n 2. Cover your mouth while coughing or sneezing.\n 3. Ensure good ventilation in living spaces.\n 4. Avoid close contact with people who have active untreated TB.\n 5. Complete any prescribed preventive therapy if you have latent TB infection."]
+	},
+
+{"tag":"Chickenpox Info",
+	"patterns":["What is chickenpox?","What causes chickenpox?","Is chickenpox contagious?"],
+	"responses":["Chickenpox is a highly contagious viral infection caused by the varicella zoster virus that mainly affects children but can occur at any age.","Chickenpox spreads through direct contact with the rash or through droplets from coughing and sneezing."]
+	},
+{"tag":"Chickenpox Symptoms",
+	"patterns":["What are chickenpox symptoms?","Signs of chickenpox"],
+	"responses":["Common chickenpox symptoms include\n 1. itchy rash that turns into fluid filled blisters\n 2. mild fever\n 3. tiredness\n 4. loss of appetite\n 5. headache.\n The rash usually appears in stages over several days."]
+	},
+{"tag":"Chickenpox Treatment",
+	"patterns":["How to treat chickenpox?","Chickenpox treatment at home"],
+	"responses":["1. Rest and drink plenty of fluids.\n 2. Use calamine lotion or oatmeal baths to relieve itching.\n 3. Keep nails trimmed to avoid scratching and infection.\n 4. Use paracetamol for fever, avoid aspirin in children.\n 5. Antiviral medicine may be prescribed by a doctor for people at higher risk of complications."]
+	},
+{"tag":"Chickenpox Precaution",
+	"patterns":["How to prevent chickenpox?","Precaution for chickenpox"],
+	"responses":["1. Get the chickenpox vaccine which is highly effective at preventing infection.\n 2. Avoid close contact with infected people until all blisters have crusted over.\n 3. Wash hands frequently.\n 4. Keep the infected person isolated from pregnant women and newborns."]
+	},
+
+{"tag":"Measles Info",
+	"patterns":["What is measles?","What causes measles?","Is measles contagious?"],
+	"responses":["Measles is a highly contagious viral infection caused by the measles virus that spreads through respiratory droplets.","Measles can lead to serious complications especially in young children and unvaccinated individuals."]
+	},
+{"tag":"Measles Symptoms",
+	"patterns":["What are measles symptoms?","Signs of measles"],
+	"responses":["Common measles symptoms include\n 1. high fever\n 2. cough\n 3. runny nose\n 4. red watery eyes\n 5. small white spots inside the mouth\n 6. a red blotchy rash that spreads from the face down the body."]
+	},
+{"tag":"Measles Treatment",
+	"patterns":["How to treat measles?","Measles treatment"],
+	"responses":["1. There is no specific antiviral treatment for measles so care focuses on relieving symptoms.\n 2. Rest and drink plenty of fluids.\n 3. Use paracetamol to reduce fever.\n 4. Vitamin A supplements may be given as advised by a doctor.\n 5. Seek medical care promptly if breathing difficulty or high persistent fever occurs."]
+	},
+{"tag":"Measles Precaution",
+	"patterns":["How to prevent measles?","Precaution for measles"],
+	"responses":["1. Get the MMR vaccine which protects against measles mumps and rubella.\n 2. Avoid contact with infected individuals.\n 3. Maintain good hand hygiene.\n 4. Isolate infected individuals until they are no longer contagious."]
+	},
+
+{"tag":"Hepatitis Info",
+	"patterns":["What is hepatitis?","What causes hepatitis?","Types of hepatitis"],
+	"responses":["Hepatitis is inflammation of the liver most commonly caused by viral infection, though it can also result from alcohol use, toxins or autoimmune conditions.","There are several types of viral hepatitis including hepatitis A, B, C, D and E each with different modes of transmission and severity."]
+	},
+{"tag":"Hepatitis Symptoms",
+	"patterns":["What are hepatitis symptoms?","Signs of hepatitis"],
+	"responses":["Common hepatitis symptoms include\n 1. fatigue\n 2. nausea and vomiting\n 3. abdominal pain\n 4. loss of appetite\n 5. yellowing of skin and eyes known as jaundice\n 6. dark urine and pale stools\n 7. joint pain."]
+	},
+{"tag":"Hepatitis Treatment",
+	"patterns":["How to treat hepatitis?","Hepatitis treatment"],
+	"responses":["1. Treatment depends on the type of hepatitis, hepatitis A and E usually resolve on their own with rest and supportive care.\n 2. Hepatitis B and C may require antiviral medicines prescribed by a doctor.\n 3. Avoid alcohol and medicines that stress the liver during recovery.\n 4. Eat a balanced diet and stay well hydrated.\n 5. Regular monitoring of liver function is important."]
+	},
+{"tag":"Hepatitis Precaution",
+	"patterns":["How to prevent hepatitis?","Precaution for hepatitis"],
+	"responses":["1. Get vaccinated against hepatitis A and B where available.\n 2. Practice safe food and water hygiene to prevent hepatitis A and E.\n 3. Avoid sharing needles razors or personal items that may carry blood.\n 4. Practice safe sex to reduce risk of hepatitis B and C.\n 5. Get regular screening if you are at higher risk."]
+	},
+
+{"tag":"Diabetes Info",
+	"patterns":["What is diabetes?","What causes diabetes?","Types of diabetes"],
+	"responses":["Diabetes is a chronic condition in which the body cannot properly regulate blood sugar levels either because it does not produce enough insulin or cannot use it effectively.","The main types are type 1 diabetes where the body produces little or no insulin, type 2 diabetes where the body becomes resistant to insulin, and gestational diabetes which occurs during pregnancy."]
+	},
+{"tag":"Diabetes Symptoms",
+	"patterns":["What are diabetes symptoms?","Signs of diabetes","How do I know if I have diabetes?"],
+	"responses":["Common diabetes symptoms include\n 1. frequent urination\n 2. excessive thirst\n 3. unexplained weight loss\n 4. increased hunger\n 5. fatigue\n 6. blurred vision\n 7. slow healing of wounds."]
+	},
+{"tag":"Diabetes Treatment",
+	"patterns":["How to manage diabetes?","Diabetes treatment","What medicine for diabetes?"],
+	"responses":["1. Diabetes management includes a balanced diet low in refined sugar and regular physical activity.\n 2. Blood sugar levels should be monitored regularly as advised by a doctor.\n 3. Oral medicines or insulin injections may be prescribed depending on the type and severity.\n 4. Maintaining a healthy weight helps improve blood sugar control.\n 5. Regular checkups help prevent long term complications affecting the eyes kidneys and nerves."]
+	},
+{"tag":"Diabetes Precaution",
+	"patterns":["How to prevent diabetes?","Precaution for diabetes"],
+	"responses":["1. Maintain a healthy weight through balanced diet and exercise.\n 2. Limit intake of sugary foods and refined carbohydrates.\n 3. Exercise regularly for at least 30 minutes most days.\n 4. Get regular health checkups especially if diabetes runs in your family.\n 5. Avoid smoking and limit alcohol consumption."]
+	},
+
+{"tag":"Hypertension Info",
+	"patterns":["What is hypertension?","What is high blood pressure?","What causes hypertension?"],
+	"responses":["Hypertension or high blood pressure is a condition in which the force of blood against artery walls is consistently too high, which can lead to heart disease and stroke if left untreated.","Hypertension is often called a silent condition because it may not show noticeable symptoms for years."]
+	},
+{"tag":"Hypertension Symptoms",
+	"patterns":["What are hypertension symptoms?","Signs of high blood pressure"],
+	"responses":["Hypertension often has no obvious symptoms, but in severe cases it may cause\n 1. headaches\n 2. shortness of breath\n 3. nosebleeds\n 4. dizziness\n 5. chest pain.\n Regular blood pressure checks are the best way to detect it early."]
+	},
+{"tag":"Hypertension Treatment",
+	"patterns":["How to treat hypertension?","High blood pressure treatment"],
+	"responses":["1. Lifestyle changes such as reducing salt intake, regular exercise and maintaining a healthy weight help control blood pressure.\n 2. Doctors may prescribe medicines such as diuretics or other blood pressure lowering drugs depending on individual needs.\n 3. Limit alcohol and avoid smoking.\n 4. Manage stress through relaxation techniques.\n 5. Regular monitoring of blood pressure is essential for effective management."]
+	},
+{"tag":"Hypertension Precaution",
+	"patterns":["How to prevent hypertension?","Precaution for high blood pressure"],
+	"responses":["1. Reduce salt and processed food intake.\n 2. Exercise regularly.\n 3. Maintain a healthy body weight.\n 4. Limit alcohol consumption and avoid smoking.\n 5. Manage stress and get adequate sleep."]
+	},
+
+{"tag":"Asthma Info",
+	"patterns":["What is asthma?","What causes asthma?","Is asthma a chronic disease?"],
+	"responses":["Asthma is a chronic condition in which the airways become inflamed and narrowed making breathing difficult, often triggered by allergens, exercise, cold air or respiratory infections.","Asthma symptoms can vary from mild to severe and can flare up in episodes known as asthma attacks."]
+	},
+{"tag":"Asthma Symptoms",
+	"patterns":["What are asthma symptoms?","Signs of asthma attack"],
+	"responses":["Common asthma symptoms include\n 1. shortness of breath\n 2. wheezing\n 3. chest tightness\n 4. persistent coughing especially at night or early morning\n 5. difficulty sleeping due to breathing problems."]
+	},
+{"tag":"Asthma Treatment",
+	"patterns":["How to treat asthma?","Asthma treatment","What medicine for asthma?"],
+	"responses":["1. Asthma is managed with inhaled medicines such as bronchodilators for quick relief and controller medicines for long term control, as prescribed by a doctor.\n 2. Identify and avoid personal triggers such as dust, smoke or pollen.\n 3. Follow an asthma action plan created with your doctor.\n 4. Keep rescue inhalers accessible at all times.\n 5. Seek immediate medical care if an attack does not improve with usual medicine."]
+	},
+{"tag":"Asthma Precaution",
+	"patterns":["How to prevent asthma attacks?","Precaution for asthma"],
+	"responses":["1. Avoid known triggers such as smoke, dust and strong odours.\n 2. Keep indoor air clean and well ventilated.\n 3. Take prescribed medicines regularly even when feeling well.\n 4. Get a flu vaccine yearly since respiratory infections can trigger attacks.\n 5. Monitor symptoms and follow up regularly with your doctor."]
+	},
+
+{"tag":"Pneumonia Info",
+	"patterns":["What is pneumonia?","What causes pneumonia?","Is pneumonia contagious?"],
+	"responses":["Pneumonia is an infection that inflames the air sacs in one or both lungs, which may fill with fluid or pus, caused by bacteria, viruses or fungi.","Pneumonia can range from mild to life threatening and is especially serious in infants, older adults and people with weak immune systems."]
+	},
+{"tag":"Pneumonia Symptoms",
+	"patterns":["What are pneumonia symptoms?","Signs of pneumonia"],
+	"responses":["Common pneumonia symptoms include\n 1. cough with phlegm\n 2. fever and chills\n 3. difficulty breathing\n 4. chest pain when breathing or coughing\n 5. fatigue\n 6. confusion in older adults."]
+	},
+{"tag":"Pneumonia Treatment",
+	"patterns":["How to treat pneumonia?","Pneumonia treatment"],
+	"responses":["1. Bacterial pneumonia is treated with antibiotics prescribed by a doctor which should be completed fully.\n 2. Viral pneumonia is managed with rest, fluids and supportive care.\n 3. Fever and pain relief medicine can ease discomfort.\n 4. Severe cases may require hospitalization and oxygen support.\n 5. Follow up chest examination may be advised to confirm recovery."]
+	},
+{"tag":"Pneumonia Precaution",
+	"patterns":["How to prevent pneumonia?","Precaution for pneumonia"],
+	"responses":["1. Get vaccinated against pneumococcal disease and influenza.\n 2. Wash hands regularly.\n 3. Avoid smoking as it damages lung defenses.\n 4. Maintain a healthy lifestyle to support immunity.\n 5. Avoid close contact with people who have respiratory infections."]
+	},
+
+{"tag":"HIV AIDS Info",
+	"patterns":["What is HIV?","What is AIDS?","How does HIV spread?","Is HIV curable?"],
+	"responses":["HIV or human immunodeficiency virus attacks the body's immune system, and if untreated can lead to AIDS which is the most advanced stage of infection.","HIV spreads through contact with certain body fluids such as blood, semen and breast milk, commonly through unprotected sex or sharing needles.","There is currently no cure for HIV but antiretroviral therapy can control the virus and allow people to live long healthy lives."]
+	},
+{"tag":"HIV AIDS Symptoms",
+	"patterns":["What are HIV symptoms?","Signs of HIV infection","Early symptoms of HIV"],
+	"responses":["Early HIV symptoms can resemble flu and include\n 1. fever\n 2. fatigue\n 3. sore throat\n 4. swollen lymph nodes\n 5. rash\n 6. muscle aches.\n Many people have no symptoms for years, so testing is the only reliable way to know your status."]
+	},
+{"tag":"HIV AIDS Treatment",
+	"patterns":["How to treat HIV?","HIV treatment","What medicine for HIV?"],
+	"responses":["1. HIV is managed with antiretroviral therapy which helps control the virus and prevents progression to AIDS.\n 2. Treatment should begin as early as possible and continue for life as prescribed by a doctor.\n 3. Regular monitoring of viral load and immune cell counts is important.\n 4. Maintaining a healthy lifestyle supports overall immune function.\n 5. Support and counseling can help with the emotional aspects of living with HIV."]
+	},
+{"tag":"HIV AIDS Precaution",
+	"patterns":["How to prevent HIV?","Precaution for HIV AIDS"],
+	"responses":["1. Practice safe sex using condoms.\n 2. Avoid sharing needles or syringes.\n 3. Get tested regularly if you are at higher risk.\n 4. Use pre-exposure prophylaxis if advised by a doctor for high risk individuals.\n 5. Ensure blood products are properly screened before transfusion."]
+	},
+
+{"tag":"Chikungunya Info",
+	"patterns":["What is chikungunya?","What causes chikungunya?","How does chikungunya spread?"],
+	"responses":["Chikungunya is a viral infection transmitted by infected Aedes mosquitoes, causing fever and severe joint pain.","Chikungunya is rarely fatal but joint pain can persist for weeks or months after the initial infection."]
+	},
+{"tag":"Chikungunya Symptoms",
+	"patterns":["What are chikungunya symptoms?","Signs of chikungunya"],
+	"responses":["Common chikungunya symptoms include\n 1. sudden high fever\n 2. severe joint pain especially in hands and feet\n 3. muscle pain\n 4. headache\n 5. rash\n 6. joint swelling that can last for weeks."]
+	},
+{"tag":"Chikungunya Treatment",
+	"patterns":["How to treat chikungunya?","Chikungunya treatment"],
+	"responses":["1. There is no specific antiviral medicine for chikungunya so treatment focuses on relieving symptoms.\n 2. Rest and drink plenty of fluids.\n 3. Use paracetamol for fever and joint pain, avoid aspirin and ibuprofen until dengue is ruled out.\n 4. Physical therapy may help with prolonged joint pain.\n 5. Consult a doctor if joint pain persists for a long time."]
+	},
+{"tag":"Chikungunya Precaution",
+	"patterns":["How to prevent chikungunya?","Precaution for chikungunya"],
+	"responses":["1. Eliminate mosquito breeding sites around your home.\n 2. Use mosquito repellents and protective clothing.\n 3. Use mosquito nets and screens on windows.\n 4. Support community mosquito control efforts."]
+	},
+
+{"tag":"Jaundice Info",
+	"patterns":["What is jaundice?","What causes jaundice?","Is jaundice a disease?"],
+	"responses":["Jaundice is a condition where the skin and whites of the eyes turn yellow due to a buildup of bilirubin in the blood, usually caused by liver disease, bile duct blockage or breakdown of red blood cells.","Jaundice is a symptom rather than a disease itself and can result from conditions such as hepatitis, gallstones or certain blood disorders."]
+	},
+{"tag":"Jaundice Symptoms",
+	"patterns":["What are jaundice symptoms?","Signs of jaundice"],
+	"responses":["Common jaundice symptoms include\n 1. yellowing of skin and eyes\n 2. dark colored urine\n 3. pale stools\n 4. itchy skin\n 5. fatigue\n 6. abdominal pain in some cases."]
+	},
+{"tag":"Jaundice Treatment",
+	"patterns":["How to treat jaundice?","Jaundice treatment"],
+	"responses":["1. Treatment depends on the underlying cause and should be guided by a doctor.\n 2. Rest and stay well hydrated.\n 3. Eat a light nutritious diet and avoid alcohol and fatty foods.\n 4. Newborn jaundice may be treated with phototherapy under medical supervision.\n 5. Regular monitoring of liver function tests is important during recovery."]
+	},
+
+{"tag":"Diarrhea Info",
+	"patterns":["What is diarrhea?","What causes diarrhea?","Is diarrhea contagious?"],
+	"responses":["Diarrhea is frequent loose or watery stools usually caused by infections from bacteria, viruses or parasites, though it can also result from food intolerance or medication side effects.","Infectious diarrhea often spreads through contaminated food or water and can be contagious in some cases."]
+	},
+{"tag":"Diarrhea Symptoms",
+	"patterns":["What are diarrhea symptoms?","Signs of diarrhea"],
+	"responses":["Common diarrhea symptoms include\n 1. frequent loose watery stools\n 2. abdominal cramps\n 3. bloating\n 4. nausea\n 5. fever in infectious cases\n 6. signs of dehydration such as dry mouth and reduced urination."]
+	},
+{"tag":"Diarrhea Treatment",
+	"patterns":["How to treat diarrhea?","Diarrhea treatment at home"],
+	"responses":["1. Drink oral rehydration solution to replace lost fluids and salts.\n 2. Eat simple easily digestible foods such as rice, bananas and toast.\n 3. Avoid dairy, fatty and spicy foods until recovery.\n 4. Consult a doctor if diarrhea persists more than two days, contains blood or is accompanied by high fever.\n 5. Antibiotics are only needed for certain bacterial causes as determined by a doctor."]
+	},
+{"tag":"Diarrhea Precaution",
+	"patterns":["How to prevent diarrhea?","Precaution for diarrhea"],
+	"responses":["1. Drink clean or boiled water.\n 2. Wash hands with soap before eating and after using the toilet.\n 3. Eat freshly cooked food and avoid unhygienic street food.\n 4. Practice good food storage and hygiene at home."]
+	},
+
+{"tag":"Anemia Info",
+	"patterns":["What is anemia?","What causes anemia?","Types of anemia"],
+	"responses":["Anemia is a condition in which the blood lacks enough healthy red blood cells or hemoglobin to carry adequate oxygen to the body's tissues.","Common causes of anemia include iron deficiency, vitamin B12 or folate deficiency, chronic disease and blood loss."]
+	},
+{"tag":"Anemia Symptoms",
+	"patterns":["What are anemia symptoms?","Signs of anemia"],
+	"responses":["Common anemia symptoms include\n 1. fatigue and weakness\n 2. pale skin\n 3. shortness of breath\n 4. dizziness\n 5. cold hands and feet\n 6. rapid heartbeat\n 7. headache."]
+	},
+{"tag":"Anemia Treatment",
+	"patterns":["How to treat anemia?","Anemia treatment"],
+	"responses":["1. Treatment depends on the cause, iron deficiency anemia is often treated with iron supplements and dietary changes as advised by a doctor.\n 2. Eating iron rich foods such as leafy greens, legumes and lean meat can help.\n 3. Vitamin B12 or folate supplements may be needed for certain types of anemia.\n 4. Severe cases may require blood transfusion under medical supervision.\n 5. Treating the underlying condition causing anemia is important for long term recovery."]
+	},
+{"tag":"Anemia Precaution",
+	"patterns":["How to prevent anemia?","Precaution for anemia"],
+	"responses":["1. Eat a balanced diet rich in iron, vitamin B12 and folate.\n 2. Get regular checkups if you have heavy menstrual bleeding or chronic illness.\n 3. Pregnant women should take iron and folic acid supplements as advised by a doctor.\n 4. Treat underlying conditions such as ulcers or heavy bleeding promptly."]
+	},
+
+{"tag":"Migraine Info",
+	"patterns":["What is migraine?","What causes migraine?","Is migraine a serious condition?"],
+	"responses":["Migraine is a neurological condition characterized by intense recurring headaches often accompanied by nausea and sensitivity to light and sound.","Migraine triggers vary by person and can include stress, certain foods, hormonal changes, lack of sleep and bright lights."]
+	},
+{"tag":"Migraine Symptoms",
+	"patterns":["What are migraine symptoms?","Signs of migraine attack"],
+	"responses":["Common migraine symptoms include\n 1. throbbing headache often on one side of the head\n 2. nausea and vomiting\n 3. sensitivity to light and sound\n 4. visual disturbances known as aura in some people\n 5. dizziness\n 6. fatigue before or after the attack."]
+	},
+{"tag":"Migraine Treatment",
+	"patterns":["How to treat migraine?","Migraine treatment","What medicine for migraine?"],
+	"responses":["1. Rest in a quiet dark room during an attack.\n 2. Over the counter pain relievers may help with mild migraines.\n 3. A doctor may prescribe specific migraine medicines for frequent or severe cases.\n 4. Staying hydrated and maintaining regular sleep patterns can reduce frequency.\n 5. Identifying and avoiding personal triggers is an important part of long term management."]
+	},
+{"tag":"Migraine Precaution",
+	"patterns":["How to prevent migraine attacks?","Precaution for migraine"],
+	"responses":["1. Maintain a regular sleep schedule.\n 2. Stay hydrated and eat regular meals.\n 3. Manage stress through relaxation techniques.\n 4. Identify and avoid personal triggers such as certain foods or bright lights.\n 5. Keep a headache diary to track patterns and discuss them with your doctor."]
+	},
+
+{"tag":"General Doctor Advice",
+	"patterns":["When should I see a doctor?","Should I visit a hospital?","Is this serious enough for a doctor visit?"],
+	"responses":["You should see a doctor if symptoms are severe, persistent, worsening, or accompanied by warning signs such as difficulty breathing, chest pain, confusion, high fever that does not go down, or severe dehydration.","If you are unsure about the seriousness of your symptoms it is always safer to consult a qualified doctor rather than self diagnose."]
+	},
+{"tag":"General Hygiene",
+	"patterns":["How can I stay healthy in general?","General health tips","How to prevent infections in general?"],
+	"responses":["1. Wash your hands regularly with soap and water.\n 2. Eat a balanced nutritious diet.\n 3. Stay physically active.\n 4. Get adequate sleep every night.\n 5. Keep vaccinations up to date.\n 6. Avoid smoking and limit alcohol consumption.\n 7. Maintain clean surroundings and safe drinking water."]
+	}
+]}
