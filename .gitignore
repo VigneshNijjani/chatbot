@@ -21,3 +21,4 @@ Thumbs.db
 
 # Training artifacts
 model/*.keras
+model/*.keras
