@@ -1,18 +1,13 @@
-"""
-Django settings for the Chat project (modernized for Django 5.x).
 
-All environment-specific and secret values are read from environment
-variables. See .env.example for the full list of supported variables.
-"""
-
-from pathlib import Path
 import os
+from pathlib import Path
+from dotenv import load_dotenv
+
+load_dotenv()
+
+BASE_DIR = Path(__file__).resolve().parent.parent
 
 try:
-    # Loads variables from a local .env file during development.
-    # In production (Docker/Render/Railway) real environment variables are
-    # injected by the platform, so this is a no-op if python-dotenv / the
-    # .env file are not present.
     from dotenv import load_dotenv
 
     load_dotenv()
@@ -50,7 +45,7 @@ if not SECRET_KEY:
 
 DEBUG = env_bool("DJANGO_DEBUG", False)
 
-ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1")
+ALLOWED_HOSTS = env_list("DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1","chatbot-lybr.onrender.com")
 
 # Render/Railway expose the app on a platform-provided hostname.
 RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
