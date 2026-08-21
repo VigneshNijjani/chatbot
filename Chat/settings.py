@@ -172,13 +172,17 @@ MEDIA_ROOT = BASE_DIR / "media"
 # ------------------------------------------------------------------
 # Chatbot / ML configuration
 # ------------------------------------------------------------------
-# Where the trained seq2seq model + tokenizer artifacts live. Training
+# Where the trained intent-classifier artifacts live. Training
 # itself happens offline via `manage.py train_chatbot`, never at app
 # startup or inside a request.
 CHATBOT_DATASET_PATH = BASE_DIR / "Dataset" / "covid-19.json"
 CHATBOT_MODEL_DIR = BASE_DIR / "model"
 CHATBOT_MODEL_PATH = CHATBOT_MODEL_DIR / "model.h5"
 CHATBOT_HISTORY_PATH = CHATBOT_MODEL_DIR / "lstm_history.pckl"
+CHATBOT_INTENT_MODEL_PATH = CHATBOT_MODEL_DIR / "intent_classifier.keras"
+CHATBOT_INTENT_FINAL_MODEL_PATH = CHATBOT_MODEL_DIR / "intent_classifier_final.keras"
+CHATBOT_INTENT_TOKENIZER_PATH = CHATBOT_MODEL_DIR / "intent_tokenizer.pkl"
+CHATBOT_INTENT_CONFIG_PATH = CHATBOT_MODEL_DIR / "intent_config.pkl"
 CHATBOT_TRANSLATE_TARGET = os.environ.get("CHATBOT_TRANSLATE_TARGET", "te")
 
 # ------------------------------------------------------------------

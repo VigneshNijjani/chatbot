@@ -3,7 +3,7 @@ from unittest.mock import patch
 from django.test import Client, TestCase
 from django.urls import reverse
 
-from .chatbot import get_engine
+from .chatbot import ChatEngine, UNRECOGNIZED
 from .models import Patient
 
 
@@ -50,47 +50,31 @@ class PageLoadTests(TestCase):
 
 
 class ChatEngineTests(TestCase):
-    def test_matches_known_pattern(self):
-        engine = get_engine()
-        answer = engine.answer("what is covid 19 disease?")
-        self.assertTrue(len(answer) > 0)
-        self.assertNotIn("Unable to predict", answer)
-
     def test_handles_empty_input(self):
-        engine = get_engine()
-        self.assertEqual(engine.answer(""), "unable to recognize")
+        engine = object.__new__(ChatEngine)
+        self.assertEqual(engine.answer(""), UNRECOGNIZED)
 
 
 class ChatDataViewTests(TestCase):
     @patch("ChatApp.views.translate", return_value="mocked-translation")
-    def test_chat_data_endpoint_returns_answer(self, mock_translate):
+    @patch("ChatApp.views.get_engine")
+    def test_chat_data_endpoint_returns_answer(self, mock_engine, mock_translate):
+        mock_engine.return_value.answer.return_value = "Hello from the classifier."
         response = self.client.get(reverse("ChatData"), {"mytext": "hello"})
         self.assertEqual(response.status_code, 200)
         self.assertIn("Chatbot:", response.content.decode())
         mock_translate.assert_called_once()
 
 
-class LstmModelLoadingTests(TestCase):
-    """Confirms model/model.h5 loads under the current TensorFlow version
-    and can run a prediction. Requires tensorflow to be installed (it's in
-    requirements.txt); skipped gracefully if it isn't importable so the
-    rest of the suite doesn't depend on TensorFlow being present."""
-
-    def test_pretrained_model_loads_and_predicts(self):
+class IntentTrainingDataTests(TestCase):
+    def test_preparation_has_all_intents_and_both_splits(self):
         try:
             import tensorflow  # noqa: F401
         except ImportError:
             self.skipTest("tensorflow is not installed in this environment")
-
         from django.conf import settings
-
-        from ChatApp.lstm_model import load_pretrained
-
-        model, prep = load_pretrained(settings.CHATBOT_DATASET_PATH, settings.CHATBOT_MODEL_PATH)
-
-        prediction = model.predict(
-            [prep["encoder_input_data"][:1], prep["decoder_input_data"][:1]], verbose=0
-        )
-        self.assertEqual(
-            prediction.shape, (1, prep["maxlen_answers"], prep["vocab_size"])
-        )
+        from ChatApp.lstm_model import prepare_training_data
+        prep = prepare_training_data(settings.CHATBOT_DATASET_PATH)
+        self.assertEqual(prep["num_intents"], 104)
+        self.assertGreater(len(prep["train_inputs"]), 0)
+        self.assertGreater(len(prep["validation_inputs"]), 0)

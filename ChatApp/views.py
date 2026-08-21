@@ -77,7 +77,7 @@ def TrainModel(request):
         context = {
             "data": (
                 "No training history found yet. Run `python manage.py "
-                "train_chatbot` first to train the LSTM model."
+                "train_chatbot` first to train the intent classifier."
             )
         }
         return render(request, "UserScreen.html", context)
@@ -144,7 +144,7 @@ def TrainModel(request):
 
     plt.xlabel("Epoch")
     plt.ylabel("Value")
-    plt.title("LSTM Training Accuracy & Loss")
+    plt.title("Intent Classifier Training Accuracy & Loss")
     plt.grid(True)
     plt.legend()
     plt.tight_layout()
@@ -156,7 +156,7 @@ def TrainModel(request):
     img_b64 = base64.b64encode(buf.getvalue()).decode()
 
     context = {
-        "data": f"LSTM Training Accuracy : {accuracy:.4f}",
+        "data": f"Intent Classifier Training Accuracy: {accuracy:.4f}",
         "img": img_b64
     }
 

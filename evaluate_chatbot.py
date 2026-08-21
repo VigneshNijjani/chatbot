@@ -1,4 +1,4 @@
-"""Run a held-out, inference-only regression check for the existing ChatEngine."""
+"""Evaluate the trained intent classifier on held-out, non-training questions."""
 from __future__ import annotations
 import json
 import os
@@ -7,55 +7,46 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 DATASET = ROOT / "Dataset" / "covid-19.json"
-# These questions are deliberately not copied from the generator templates.
 HELD_OUT = [
-    ("I returned from a mosquito-heavy area and now have fever with aching joints. Could dengue be involved?", "Dengue Symptoms", ("dengue", "fever", "symptom")),
-    ("Which examination can confirm malaria after a recent trip?", "Malaria Test/Diagnosis", ("malaria", "test", "doctor", "healthcare")),
-    ("My inhaler does not seem to control wheezing. When is asthma urgent?", "Asthma Treatment", ("asthma", "urgent", "healthcare", "doctor")),
-    ("Can safe water and sanitation reduce the chance of cholera?", "Cholera Precaution", ("cholera", "prevent", "risk", "water")),
-    ("I have a headache unlike my usual migraine and it suddenly became severe.", "Migraine Symptoms", ("urgent", "healthcare", "doctor", "symptom")),
-    ("How could a clinic investigate persistently raised blood pressure?", "Hypertension Test/Diagnosis", ("hypertension", "blood pressure", "test", "healthcare")),
-    ("What details should I bring when I seek a medical opinion?", "General Doctor Advice", ("healthcare", "doctor", "symptom", "medical")),
-    ("What is a practical way to avoid spreading germs while cooking for others?", "General Hygiene", ("hygiene", "food", "hand", "water", "infection")),
+    ("I travelled recently and now have fever with strong joint aches; could dengue be possible?", "Dengue Symptoms"),
+    ("What laboratory examination is used to confirm malaria?", "Malaria Test/Diagnosis"),
+    ("How may families reduce the chance of catching influenza?", "Influenza Precaution"),
+    ("I have a severe new headache; should I get medical help?", "Migraine Symptoms"),
+    ("How would a clinic check someone for high blood pressure?", "Hypertension Test/Diagnosis"),
+    ("What should I record before speaking to a doctor about persistent symptoms?", "General Doctor Advice"),
+    ("How can I avoid spreading germs while preparing meals?", "General Hygiene"),
+    ("What are warning signs that a possible pneumonia illness is worsening?", "Pneumonia Symptoms"),
 ]
 
-def normalized(text: str) -> str:
+
+def normalize(text):
     return re.sub(r"[^a-z0-9 ]", "", re.sub(r"\s+", " ", text.lower())).strip()
 
-def load_training_patterns() -> set[str]:
-    data = json.loads(DATASET.read_text(encoding="utf-8"))
-    return {normalized(p) for intent in data["intents"] for p in intent["patterns"]}
 
-def main() -> None:
-    if not DATASET.exists():
-        raise SystemExit("Dataset is missing; run python generate_dataset.py first.")
-    copied = [q for q, _, _ in HELD_OUT if normalized(q) in load_training_patterns()]
+def main():
+    patterns = {normalize(item) for intent in json.loads(DATASET.read_text(encoding="utf-8"))["intents"] for item in intent["patterns"]}
+    copied = [question for question, _ in HELD_OUT if normalize(question) in patterns]
     if copied:
-        raise SystemExit(f"Held-out question copied from training data: {copied!r}")
+        raise SystemExit(f"Held-out questions unexpectedly appear in training data: {copied!r}")
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", "Chat.settings")
-    try:
-        import django
-        django.setup()
-        from ChatApp.chatbot import get_engine
-        engine = get_engine()
-    except Exception as exc:
-        raise SystemExit(f"Cannot load the existing trained ChatEngine: {exc}") from exc
-    intent_passed = relevance_passed = 0
-    for question, expected, keywords in HELD_OUT:
+    import django
+    django.setup()
+    from ChatApp.chatbot import get_engine
+    engine = get_engine()
+    correct = 0
+    for question, expected_intent in HELD_OUT:
+        predicted_intent, confidence = engine.predict_intent(question)
         answer = engine.answer(question)
-        text = normalized(answer)
-        intent_proxy = any(word in text for word in keywords)
-        relevance_proxy = intent_proxy and "unable to generate" not in text and len(text.split()) >= 3
-        intent_passed += intent_proxy
-        relevance_passed += relevance_proxy
-        print(f"Expected intent: {expected}\nQuestion: {question}\nAnswer: {answer}")
-        print(f"Intent-keyword proxy: {'PASS' if intent_proxy else 'CHECK'}")
-        print(f"Response-relevance proxy: {'PASS' if relevance_proxy else 'CHECK'}\n")
+        passed = predicted_intent == expected_intent
+        correct += passed
+        print(f"{'PASS' if passed else 'CHECK'} | expected={expected_intent} | predicted={predicted_intent} | confidence={confidence:.3f}")
+        print(f"  Q: {question}\n  A: {answer}\n")
     total = len(HELD_OUT)
     print("Metric interpretation")
-    print("- Model/token accuracy: not measured here. The greedy ChatEngine exposes inference only and has no held-out reference token sequence.")
-    print(f"- Intent-level correctness proxy: {intent_passed}/{total}. This is a keyword proxy, not true classifier accuracy.")
-    print(f"- Response relevance proxy: {relevance_passed}/{total}. Manually review each answer for safety, relevance, and fluency.")
+    print("- Model/token accuracy: not applicable; this model predicts one intent label, not response tokens.")
+    print(f"- Intent-level accuracy: {correct}/{total} ({correct / total:.1%}).")
+    print("- Response relevance: manually review the printed response from the predicted intent for safety and relevance.")
+
 
 if __name__ == "__main__":
     main()

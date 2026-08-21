@@ -1,382 +1,93 @@
+"""Data preparation and model construction for the medical intent classifier."""
 from __future__ import annotations
 
 import json
 import random
+
 import numpy as np
 import tensorflow as tf
 from tensorflow.keras import layers, models, preprocessing
 
-
-START_TOKEN = "<start>"
-END_TOKEN = "<end>"
 UNK_TOKEN = "<unk>"
+SPLIT_SEED = 20260821
 
-
-# ============================================================
-# LOAD DATASET
-# ============================================================
 
 def load_intents(dataset_path):
+    """Load every pattern once with its intent label and collect responses."""
     with open(dataset_path, encoding="utf-8") as fh:
-        data = json.load(fh)["intents"]
-
-    questions = []
-    answers = []
-
-    for intent in data:
+        intents = json.load(fh)["intents"]
+    questions, labels, responses_by_intent = [], [], {}
+    for intent in intents:
+        tag = str(intent.get("tag", "")).strip()
         patterns = intent.get("patterns", [])
-        responses = intent.get("responses", [])
+        responses = [str(item).strip() for item in intent.get("responses", []) if str(item).strip()]
+        if not tag or not patterns or not responses:
+            raise ValueError(f"Intent {tag!r} must have a tag, patterns, and responses.")
+        responses_by_intent[tag] = responses
+        for pattern in patterns:
+            text = str(pattern).strip().lower()
+            if text:
+                questions.append(text)
+                labels.append(tag)
+    if not questions:
+        raise ValueError("Dataset contains no usable question patterns.")
+    return questions, labels, responses_by_intent
 
-        
 
-    for pattern in patterns:
-        response = random.choice(responses)
-
-        questions.append(pattern.strip().lower())
-        answers.append(
-            f"{START_TOKEN} {response.strip().lower()} {END_TOKEN}"
-        )
-
-    return questions, answers
-
-
-# ============================================================
-# TOKENIZER
-# ============================================================
-
-def create_tokenizer(questions, answers):
+def create_tokenizer(questions):
     tokenizer = preprocessing.text.Tokenizer(
         oov_token=UNK_TOKEN,
         filters='!"#$%&()*+,-./:;=?@[\\]^_`{|}~\t\n',
     )
-
-    tokenizer.fit_on_texts(questions + answers)
-
+    tokenizer.fit_on_texts(questions)
     return tokenizer
 
 
-# ============================================================
-# PREPARE TRAINING DATA
-# ============================================================
+def _stratified_split(label_ids, validation_fraction=0.2):
+    """Deterministically keep every intent in both training and validation."""
+    groups = {}
+    for index, label in enumerate(label_ids):
+        groups.setdefault(int(label), []).append(index)
+    rng = random.Random(SPLIT_SEED)
+    train_indices, validation_indices = [], []
+    for indices in groups.values():
+        rng.shuffle(indices)
+        validation_count = max(1, round(len(indices) * validation_fraction))
+        validation_indices.extend(indices[:validation_count])
+        train_indices.extend(indices[validation_count:])
+    rng.shuffle(train_indices)
+    rng.shuffle(validation_indices)
+    return np.array(train_indices), np.array(validation_indices)
+
 
 def prepare_training_data(dataset_path):
-    questions, answers = load_intents(dataset_path)
-
-    tokenizer = create_tokenizer(
-        questions,
-        answers,
-    )
-
-    vocab_size = len(tokenizer.word_index) + 1
-
-    question_sequences = tokenizer.texts_to_sequences(
-        questions
-    )
-
-    answer_sequences = tokenizer.texts_to_sequences(
-        answers
-    )
-
-    maxlen_questions = max(
-        len(sequence)
-        for sequence in question_sequences
-    )
-
-    maxlen_answers = max(
-        len(sequence)
-        for sequence in answer_sequences
-    )
-
-    encoder_input_data = preprocessing.sequence.pad_sequences(
-        question_sequences,
-        maxlen=maxlen_questions,
-        padding="post",
-    )
-
-    full_answer_data = preprocessing.sequence.pad_sequences(
-        answer_sequences,
-        maxlen=maxlen_answers,
-        padding="post",
-    )
-
-    # ---------------------------------------------------------
-
-    decoder_input_data = full_answer_data[:, :-1]
-
-    decoder_target_data = full_answer_data[:, 1:]
-
+    questions, labels, responses_by_intent = load_intents(dataset_path)
+    intent_names = list(responses_by_intent)
+    intent_to_id = {tag: index for index, tag in enumerate(intent_names)}
+    label_ids = np.array([intent_to_id[label] for label in labels], dtype="int32")
+    tokenizer = create_tokenizer(questions)
+    sequences = tokenizer.texts_to_sequences(questions)
+    maxlen_questions = max(len(sequence) for sequence in sequences)
+    inputs = preprocessing.sequence.pad_sequences(sequences, maxlen=maxlen_questions, padding="post")
+    train_indices, validation_indices = _stratified_split(label_ids)
     return {
-        "tokenizer": tokenizer,
-
-        "vocab_size": vocab_size,
-
-        "maxlen_questions": maxlen_questions,
-
-        "maxlen_answers": maxlen_answers,
-
-        "encoder_input_data": np.array(
-            encoder_input_data
-        ),
-
-        "decoder_input_data": np.array(
-            decoder_input_data
-        ),
-
-        "decoder_target_data": np.array(
-            decoder_target_data
-        ),
+        "tokenizer": tokenizer, "vocab_size": len(tokenizer.word_index) + 1,
+        "maxlen_questions": maxlen_questions, "intent_names": intent_names,
+        "num_intents": len(intent_names), "train_inputs": np.array(inputs[train_indices]),
+        "train_labels": label_ids[train_indices], "validation_inputs": np.array(inputs[validation_indices]),
+        "validation_labels": label_ids[validation_indices],
     }
 
 
-# ============================================================
-# BUILD MODEL
-# ============================================================
-
-def build_model(
-    vocab_size,
-    maxlen_questions,
-    maxlen_answers,
-):
-
-    # ---------------------------------------------------------
-    # Model parameters
-    # ---------------------------------------------------------
-
-    EMBEDDING_DIM = 128
-    LSTM_UNITS = 128
-
-    # ---------------------------------------------------------
-    # Encoder
-    # ---------------------------------------------------------
-
-    encoder_inputs = layers.Input(
-        shape=(maxlen_questions,),
-        name="encoder_inputs",
-    )
-
-    encoder_embedding = layers.Embedding(
-        input_dim=vocab_size,
-        output_dim=EMBEDDING_DIM,
-        mask_zero=True,
-        name="encoder_embedding",
-    )(encoder_inputs)
-
-    encoder_lstm = layers.Bidirectional(
-        layers.LSTM(
-            LSTM_UNITS // 2,
-            return_state=True,
-
-            dropout=0.3,
-
-            recurrent_dropout=0.1,
-        ),
-        name="encoder_lstm",
-    )
-
-    (
-        _,
-        forward_h,
-        forward_c,
-        backward_h,
-        backward_c,
-    ) = encoder_lstm(
-        encoder_embedding
-    )
-
-    state_h = layers.Concatenate(
-        name="encoder_state_h"
-    )(
-        [
-            forward_h,
-            backward_h,
-        ]
-    )
-
-    state_c = layers.Concatenate(
-        name="encoder_state_c"
-    )(
-        [
-            forward_c,
-            backward_c,
-        ]
-    )
-
-    encoder_states = [
-        state_h,
-        state_c,
-    ]
-
-    # ---------------------------------------------------------
-    # Decoder
-    # ---------------------------------------------------------
-
-    decoder_inputs = layers.Input(
-        shape=(maxlen_answers - 1,),
-        name="decoder_inputs",
-    )
-
-    decoder_embedding_layer = layers.Embedding(
-        input_dim=vocab_size,
-        output_dim=EMBEDDING_DIM,
-        mask_zero=True,
-        name="decoder_embedding",
-    )
-
-    decoder_embedding = decoder_embedding_layer(
-        decoder_inputs
-    )
-
-    decoder_lstm = layers.LSTM(
-        LSTM_UNITS,
-        return_sequences=True,
-        return_state=True,
-
-        dropout=0.3,
-
-        recurrent_dropout=0.1,
-
-        name="decoder_lstm",
-    )
-
-    (
-        decoder_outputs,
-        _,
-        _,
-    ) = decoder_lstm(
-        decoder_embedding,
-        initial_state=encoder_states,
-    )
-
-    # ---------------------------------------------------------
-    # Layer normalization
-    # ---------------------------------------------------------
-
-    decoder_outputs = layers.LayerNormalization(
-        name="decoder_layer_normalization"
-    )(decoder_outputs)
-
-    # ---------------------------------------------------------
-    # Dense layer
-    # ---------------------------------------------------------
-
-    decoder_outputs = layers.Dense(
-        128,
-        activation="relu",
-        name="decoder_dense",
-    )(decoder_outputs)
-
-    # ---------------------------------------------------------
-    # Dropout
-    # ---------------------------------------------------------
-
-    decoder_outputs = layers.Dropout(
-        0.3,
-        name="decoder_dropout",
-    )(decoder_outputs)
-
-    # ---------------------------------------------------------
-    # Output
-    # ---------------------------------------------------------
-
-    outputs = layers.Dense(
-        vocab_size,
-        activation="softmax",
-        name="output",
-    )(decoder_outputs)
-
-    # ---------------------------------------------------------
-    # Create model
-    # ---------------------------------------------------------
-
-    model = models.Model(
-        [
-            encoder_inputs,
-            decoder_inputs,
-        ],
-        outputs,
-        name="medical_lstm_seq2seq",
-    )
-
-    # ---------------------------------------------------------
-    # Compile
-    # ---------------------------------------------------------
-
-    model.compile(
-        optimizer=tf.keras.optimizers.Adam(
-            learning_rate=0.0005,
-            clipnorm=1.0,
-        ),
-
-        loss=tf.keras.losses.SparseCategoricalCrossentropy(),
-
-        metrics=[
-            "accuracy"
-        ],
-    )
-
+def build_model(vocab_size, maxlen_questions, num_intents):
+    """Compact BiLSTM classifier: question -> intent, never question -> text."""
+    inputs = layers.Input(shape=(maxlen_questions,), name="question_tokens")
+    x = layers.Embedding(vocab_size, 128, mask_zero=True, name="embedding")(inputs)
+    x = layers.Bidirectional(layers.LSTM(96, dropout=0.25), name="question_encoder")(x)
+    x = layers.Dropout(0.35, name="classifier_dropout")(x)
+    x = layers.Dense(128, activation="relu", name="classifier_dense")(x)
+    x = layers.Dropout(0.25, name="classifier_dense_dropout")(x)
+    outputs = layers.Dense(num_intents, activation="softmax", name="intent_output")(x)
+    model = models.Model(inputs, outputs, name="medical_intent_classifier")
+    model.compile(optimizer=tf.keras.optimizers.Adam(learning_rate=0.001, clipnorm=1.0), loss=tf.keras.losses.SparseCategoricalCrossentropy(), metrics=["accuracy"])
     return model
-
-
-# ============================================================
-# TRAINING CALLBACKS
-# ============================================================
-
-def get_training_callbacks(
-    checkpoint_path="model/best_model.keras",
-):
-
-    # ---------------------------------------------------------
-    # Early stopping
-    # ---------------------------------------------------------
-
-    early_stopping = tf.keras.callbacks.EarlyStopping(
-        monitor="val_loss",
-
-    
-        patience=2,
-
-       
-        restore_best_weights=True,
-
-        verbose=1,
-    )
-
-    # ---------------------------------------------------------
-    # Reduce learning rate
-    # ---------------------------------------------------------
-
-    reduce_lr = tf.keras.callbacks.ReduceLROnPlateau(
-        monitor="val_loss",
-
-        factor=0.5,
-
-        patience=1,
-
-        min_lr=1e-6,
-
-        verbose=1,
-    )
-
-    # ---------------------------------------------------------
-    # Save best model
-    # ---------------------------------------------------------
-
-    checkpoint = tf.keras.callbacks.ModelCheckpoint(
-        checkpoint_path,
-
-        monitor="val_loss",
-
-      
-        save_best_only=True,
-
-       
-        save_weights_only=False,
-
-        verbose=1,
-    )
-
-    return [
-        early_stopping,
-        reduce_lr,
-        checkpoint,
-    ]
