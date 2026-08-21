@@ -96,22 +96,70 @@ def TrainModel(request):
 
     accuracy_value = data.get("accuracy", data.get("acc", []))
     loss_value = data.get("loss", [])
+
+    val_accuracy_value = data.get("val_accuracy", [])
+    val_loss_value = data.get("val_loss", [])
+
     accuracy = accuracy_value[-1] if accuracy_value else 0
 
-    plt.figure(figsize=(8, 5))
+    plt.figure(figsize=(10, 6))
+
+    epochs = range(1, len(accuracy_value) + 1)
+
+    # Accuracy
+    plt.plot(
+        epochs,
+        accuracy_value,
+        marker="o",
+        linestyle="-",
+        label="Training Accuracy"
+    )
+
+    if val_accuracy_value:
+        plt.plot(
+            epochs,
+            val_accuracy_value,
+            marker="o",
+            linestyle="-",
+            label="Validation Accuracy"
+        )
+
+    # Loss
+    plt.plot(
+        epochs,
+        loss_value,
+        marker="o",
+        linestyle="--",
+        label="Training Loss"
+    )
+
+    if val_loss_value:
+        plt.plot(
+            epochs,
+            val_loss_value,
+            marker="o",
+            linestyle="--",
+            label="Validation Loss"
+        )
+
+    plt.xlabel("Epoch")
+    plt.ylabel("Value")
+    plt.title("LSTM Training Accuracy & Loss")
     plt.grid(True)
-    plt.xlabel("EPOCH")
-    plt.ylabel("Accuracy/Loss")
-    plt.plot(accuracy_value, "ro-", color="green", label="Accuracy")
-    plt.plot(loss_value, "ro-", color="red", label="Loss")
-    plt.legend(loc="upper left")
-    plt.title("LSTM Training Accuracy & Loss Graph")
+    plt.legend()
+    plt.tight_layout()
+
     buf = io.BytesIO()
     plt.savefig(buf, format="png", bbox_inches="tight")
     plt.close()
+
     img_b64 = base64.b64encode(buf.getvalue()).decode()
 
-    context = {"data": f"LSTM Training Accuracy : {accuracy}", "img": img_b64}
+    context = {
+        "data": f"LSTM Training Accuracy : {accuracy:.4f}",
+        "img": img_b64
+    }
+
     return render(request, "UserScreen.html", context)
 
 

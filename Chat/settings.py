@@ -110,16 +110,18 @@ ASGI_APPLICATION = "Chat.asgi.application"
 # Defaults to SQLite so the project runs with zero extra setup. Set
 # DATABASE_ENGINE=mysql (plus the DB_* variables) to use MySQL instead,
 # e.g. in production.
-if os.environ.get("DATABASE_ENGINE", "sqlite3") == "mysql":
+if os.environ.get("DATABASE_ENGINE", "sqlite3").lower() == "mysql":
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
-            "NAME": os.environ.get("DB_NAME", "MedicalChatbot"),
-            "HOST": os.environ.get("DB_HOST", "127.0.0.1"),
+            "NAME": os.environ.get("DB_NAME", "defaultdb"),
+            "HOST": os.environ.get("DB_HOST"),
             "PORT": os.environ.get("DB_PORT", "3306"),
-            "USER": os.environ.get("DB_USER", "root"),
-            "PASSWORD": os.environ.get("DB_PASSWORD", ""),
-            "OPTIONS": {"charset": "utf8mb4"},
+            "USER": os.environ.get("DB_USER"),
+            "PASSWORD": os.environ.get("DB_PASSWORD"),
+            "OPTIONS": {
+                "charset": "utf8mb4",
+            },
         }
     }
 else:
