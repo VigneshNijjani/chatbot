@@ -76,6 +76,11 @@ CSRF_TRUSTED_ORIGINS = env_list(
     "",
 )
 
+if RENDER_EXTERNAL_HOSTNAME:
+    render_origin = f"https://{RENDER_EXTERNAL_HOSTNAME}"
+    if render_origin not in CSRF_TRUSTED_ORIGINS:
+        CSRF_TRUSTED_ORIGINS.append(render_origin)
+
 
 # ============================================================
 # APPLICATIONS
@@ -307,11 +312,6 @@ CHATBOT_MODEL_DIR = (
     / "model"
 )
 
-CHATBOT_MODEL_PATH = (
-    CHATBOT_MODEL_DIR
-    / "model.h5"
-)
-
 CHATBOT_HISTORY_PATH = (
     CHATBOT_MODEL_DIR
     / "lstm_history.pckl"
@@ -324,11 +324,6 @@ CHATBOT_INTENT_MODEL_PATH = (
     / "intent_classifier.keras"
 )
 
-CHATBOT_INTENT_FINAL_MODEL_PATH = (
-    CHATBOT_MODEL_DIR
-    / "intent_classifier_final.keras"
-)
-
 CHATBOT_INTENT_TOKENIZER_PATH = (
     CHATBOT_MODEL_DIR
     / "intent_tokenizer.pkl"
@@ -338,25 +333,6 @@ CHATBOT_INTENT_CONFIG_PATH = (
     CHATBOT_MODEL_DIR
     / "intent_config.pkl"
 )
-
-
-#
-
-CHATBOT_SEQ2SEQ_MODEL_PATH = (
-    CHATBOT_MODEL_DIR
-    / "best_model.keras"
-)
-
-CHATBOT_TOKENIZER_PATH = (
-    CHATBOT_MODEL_DIR
-    / "tokenizer.pkl"
-)
-
-CHATBOT_MODEL_CONFIG_PATH = (
-    CHATBOT_MODEL_DIR
-    / "model_config.pkl"
-)
-
 
 CHATBOT_TRANSLATE_TARGET = os.environ.get(
     "CHATBOT_TRANSLATE_TARGET",

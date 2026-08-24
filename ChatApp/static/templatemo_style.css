@@ -51,7 +51,7 @@ img {
 #templatemo_header {
 	width: 1040px;
 	height: 250px;
-	background: url(images/templatemo_header_bg.jpg) no-repeat;
+    background: #f5f5f5;
 }
 
 #templatemo_header #site_logo {
@@ -59,7 +59,7 @@ img {
 	margin: 80px 0 0 40px;
 	width: 410px;
 	height: 75px;
-	background:url(images/logo1.png) bottom  no-repeat;
+    background: #853737;
 }
 
 .rc_btn_01 a{
@@ -70,7 +70,7 @@ img {
 	height: 15px;
 	text-align: center;
 	padding: 10px 0 10px 10px;
-	background: url(images/templatemo_buttom_01.jpg) bottom right no-repeat;
+    background: #f5f5f5;
 	color: #d46528;
 	font-weight: bold;
 	text-decoration: none;
@@ -82,7 +82,7 @@ img {
 	width: 920px;
 	height: 50px;
 	padding: 0 80px 0 40px;
-	background: url(images/templatemo_menu_bg.jpg) no-repeat;
+    background: #ffffff;
 }
 
 #templatemo_menu ul {
@@ -131,7 +131,7 @@ img {
 	clear: both;
 	width: 920px;
 	padding: 10px 80px 30px 40px;
-	background: url(images/templatemo_content_bg.jpg) repeat-y;
+    background: #ffffff;
 }
 
 #templatemo_content #content_left {
@@ -174,7 +174,7 @@ img {
 #content_right .right_column_section {
 	clear: both;
 	position: relative;
-	background: url(images/templatemo_section_01_content_bg.jpg) repeat-y;	
+    background: #ffffff;
 }
 
 .right_column_section .header_02 {
@@ -184,7 +184,7 @@ img {
 	font-weight: bold;
 	padding: 40px 0 0 0;
 	text-align: center;
-	background: url(images/templatemo_section_01_header_bg.jpg) no-repeat;
+    background: #f5f5f5;
 }
 
 
@@ -197,14 +197,14 @@ img {
 
 .right_column_section .content {
 	padding: 10px 20px 0 20px;
-	background: url(images/templatemo_section_01_content_bg.jpg) repeat-y;
+    background: #ffffff;
 }
 
 .right_column_section span {
 	position: absolute;
 	width: 270px;
 	height: 60px;
-	background: url(images/templatemo_section_01_bottom_bg.jpg);
+    background: #ffffff;
 }
 
 /* bottom panel */
@@ -214,7 +214,7 @@ img {
 	width: 600px;
 	height: 210px;
 	padding: 0px 400px 30px 40px;
-	background: url(images/templatemo_bottom_panel_bg.jpg) no-repeat;	
+    background: #ffffff;
 }
 
 .content_panel_section {
@@ -262,7 +262,7 @@ img {
 	padding: 20px 80px 30px 40px;
 	text-align: left;
 	color: #000;
-	background: #afa87d url(images/templatemo_footer.jpg) top center  no-repeat;
+    background: #afa87d;
 }
 
 #templatemo_footer a{

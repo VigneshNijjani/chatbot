@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: medicalchatbot
+    runtime: python
+    buildCommand: bash build.sh
+    startCommand: gunicorn Chat.wsgi:application --bind 0.0.0.0:$PORT --workers 1 --timeout 180
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DJANGO_DEBUG
+        value: "False"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DATABASE_ENGINE
+        sync: false
+      - key: DB_NAME
+        sync: false
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "3306"
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: CHATBOT_TRANSLATE_TARGET
+        value: te

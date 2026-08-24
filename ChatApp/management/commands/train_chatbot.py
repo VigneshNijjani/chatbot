@@ -32,7 +32,6 @@ class Command(BaseCommand):
             ModelCheckpoint(str(settings.CHATBOT_INTENT_MODEL_PATH), monitor="val_loss", save_best_only=True, verbose=1),
         ]
         history = model.fit(prep["train_inputs"], prep["train_labels"], validation_data=(prep["validation_inputs"], prep["validation_labels"]), epochs=options["epochs"], batch_size=options["batch_size"], shuffle=True, callbacks=callbacks, verbose=1)
-        model.save(str(settings.CHATBOT_INTENT_FINAL_MODEL_PATH))
         with open(settings.CHATBOT_HISTORY_PATH, "wb") as file:
             pickle.dump(history.history, file)
         self.stdout.write(self.style.SUCCESS("\nIntent-classifier training completed."))

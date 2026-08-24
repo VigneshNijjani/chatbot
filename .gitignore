@@ -19,6 +19,9 @@ media/
 Thumbs.db
 .DS_Store
 
-# Training artifacts
-model/*.keras
-model/*.keras
+# Generated model files, except the small inference bundle required by Render.
+model/*
+!model/intent_classifier.keras
+!model/intent_tokenizer.pkl
+!model/intent_config.pkl
+!model/lstm_history.pckl
