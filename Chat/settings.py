@@ -370,10 +370,7 @@ CHATBOT_TRANSLATE_TARGET = os.environ.get(
 
 if not DEBUG:
 
-    SECURE_SSL_REDIRECT = env_bool(
-        "DJANGO_SECURE_SSL_REDIRECT",
-        True
-    )
+    SECURE_SSL_REDIRECT = not DEBUG
 
     SESSION_COOKIE_SECURE = True
 
